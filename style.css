@@ -1,0 +1,260 @@
+body {
+    margin: 0;
+    padding: 40px 0;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* INTRO */
+#intro {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #ff4d6d, #c9184a);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;
+    animation: introFade 1s forwards;
+    animation-delay: 3.5s;
+}
+
+.intro-heart {
+    font-size: 90px;
+    animation: pulse 1.5s infinite;
+}
+
+.intro-text {
+    margin-top: 20px;
+    font-size: 34px;
+    color: white;
+    font-weight: bold;
+    opacity: 0;
+    animation: textFade 2s forwards;
+    animation-delay: 1s;
+}
+
+/* Kalpler */
+#heart-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+/* Ana kutu */
+.container {
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(8px);
+    padding: 40px;
+    border-radius: 24px;
+    max-width: 520px;
+    margin: auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Butonlar */
+.buton, .final-btn {
+    padding: 14px 32px;
+    background: #e91e63;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    animation: breathe 2.5s infinite;
+}
+
+.final-btn {
+    margin-top: 40px;
+}
+
+.muzik-btn {
+    margin-bottom: 20px;
+    padding: 10px 22px;
+    border-radius: 22px;
+    border: none;
+    background: #fff;
+    color: #e91e63;
+    font-weight: bold;
+    animation: breathe 2.5s infinite;
+    cursor: pointer;
+}
+
+/* GALERİ */
+.galeri {
+    margin-top: 40px;
+}
+
+.fotolar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+/* FOTO KART + SCROLL ANİMASYONU */
+.foto {
+    width: 140px;
+    background: white;
+    padding: 8px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.foto.gorundu {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.foto:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+.foto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+.foto span {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #e91e63;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.foto:hover span {
+    opacity: 1;
+}
+
+/* Lightbox */
+#lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3500;
+}
+
+#lightbox img {
+    max-width: 90vw;      /* ekranın %90'ı */
+    max-height: 60vh;     /* YÜKSEKLİK SINIRI */
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 20px;
+}
+
+/* Final */
+#final-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 4000;
+}
+
+.final-icerik {
+    background: white;
+    padding: 42px;
+    border-radius: 26px;
+    font-size: 20px;
+    color: #e91e63;
+    animation: glow 2s infinite alternate;
+}
+
+/* Mobil */
+@media (max-width: 480px) {
+    .foto { width: 120px; }
+    .foto img { height: 150px; }
+}
+
+/* Animasyonlar */
+@keyframes breathe {
+    50% { transform: scale(1.05); }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.15); }
+}
+
+@keyframes textFade {
+    to { opacity: 1; }
+}
+
+@keyframes introFade {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 20px #ff4d6d; }
+    to { box-shadow: 0 0 40px #ff8fab; }
+}
+/* Kalp patlaması */
+.explosion-heart {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    pointer-events: none;
+    z-index: 4500; /* final mesajın ÜSTÜNDE */
+    animation: explode 2.5s ease-out forwards;
+}
+
+@keyframes explode {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(
+            calc(-50% + var(--x)),
+            calc(-50% + var(--y))
+        ) scale(1.4);
+    }
+}
+.lightbox-icerik {
+    text-align: center;
+    max-width: 90%;
+}
+
+#lightbox-aciklama {
+    margin-top: 16px;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+    white-space: pre-line;
+}

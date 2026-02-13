@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Aydın ❤️ Büşranur</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <div class="intro-heart">❤️</div>
+    <div class="intro-text">Biricik Sevdiceğime...</div>
+</div>
+
+<!-- Arka plan kalpleri -->
+<div id="heart-layer"></div>
+
+<div class="container">
+
+    <button class="muzik-btn" onclick="muzikBaslat()">🎶 Müziği Aç</button>
+    <audio id="bg-music" loop>
+        <source src="music/Love Story.mp3" type="audio/mpeg">
+    </audio>
+
+    <h1>Pamuk Kız ❤️</h1>
+
+    <p class="mesaj">
+            Bu site, kalbimin en güzel yerine ait olan kadına…<br>
+            Hayatımın en anlamlı zamanları, en huzurlu köşesi, en tatlı heyecanı olduğun için teşekkür ederim.<br>
+            Seninle her gün sevgililer günü gibi.<br>
+            İyi ki varsın, iyi ki benimlesin.❤️
+    </p>
+
+    <p class="mesaj">
+        Güzelliğin, tatlılığın ve o mükemmel kokun...<br>
+        Hayatımın en huzurlu yerisin,<br>
+        Sen benim cennetimsin...❤️
+    </p>
+
+    <button class="buton" onclick="surpriz()">Sana Bir Sürprizim Var 💝</button>
+    <p id="surpriz-mesaj"></p>
+
+    <!-- GALERİ -->
+    <div class="galeri">
+        <h2>Bizden Kareler 📸</h2>
+        <div class="fotolar">
+            <div class="foto"><img src="images/foto11.jpg" onclick="buyut(this)"data-aciklama="Seninle Birşeyler Denemek Ve Yorumlamak ❤️|Benim İçin Çok Anlamlı Ve Güzel 🥰"><span>Seninle Birşeyler Denemek 😋</span></div>
+            <div class="foto"><img src="images/foto10.jpg" onclick="buyut(this)"data-aciklama="Çok Sevdiğim Fotoğraflarımızdan Biri |Senin O Mutluluğun |O Güzel Gülüşün Hala Aklımda 🥹 "><span>İlk Kar Deneyimimiz ❄️</span></div>
+            <div class="foto"><img src="images/foto12.jpg" onclick="buyut(this)"data-aciklama="Aynalı Fotoğrafımız.|Çok Güzelsin 🥰|Senin Güzelliğin Yüzünden Bu Fotoğraf Güzel |Benim Çirkinliğimi Kapatıyorsun Eheheh 😅"><span>Çok Beğendiğim Fotoğrafımız ❤️</span></div>
+            <div class="foto"><img src="images/foto9.jpg" onclick="buyut(this)"data-aciklama="Heyecandan Ne Yapacağımı Bilemediğim Gün 🤦| Ama En Mutlu Olduğum Gün.|Sen Unutamayacağım En Güzel Doğumgünü Hediyemsin ❤️🎂"><span>Doğum Günü Hediyem ❤️🎂</span></div>
+            <div class="foto"><img src="images/foto5.jpg" onclick="buyut(this)"data-aciklama="Sen Yanımdayken Hayatım Anlam Kazanıyor |Bir Ömür Boyu Yanımda Ol 😘 "><span>Sen yanımdayken 💙</span></div>
+            <div class="foto"><img src="images/foto8.jpg" onclick="buyut(this)"data-aciklama="Bu Çiçekler Asla Sen Kadar Güzel Değil.| Asla Sen Kadar Güzel Kokamazlar..."><span>Masumiyet 🥹</span></div>
+            <div class="foto"><img src="images/foto6.jpg" onclick="buyut(this)"data-aciklama="Bence Bu Fotoğraf Çekindiğimiz En Güzel Fotoğraf.| Bakışlarımız Ve Pozumuz Mükemmel MMMHHH 😘"><span>Dünyanın En Güzel Fotoğrafı 🧿</span></div>
+            <div class="foto"><img src="images/foto1.jpg" onclick="buyut(this)"data-aciklama="Bu Fotoğrafa Bakarken Aklıma Sürekli |Otoparkın Kapısını Site Kumandasıyla Açmaya Çalışmam Aklıma Geliyor|🤦🤦🤦"><span>Nişan Öncesi Heyecan 😅</span></div>
+            <div class="foto"><img src="images/foto2.jpg" onclick="buyut(this)"data-aciklama="EVEEET|Bu Fotoğraf Karpostala Benziyor Değil Mi?|Bence Bunu Duvarımıza Asmalıyız ❤️❤️❤️"><span>Dünyanın En İyi Ayna Fotoğrafı 🪞</span></div>
+            <div class="foto"><img src="images/foto3.jpg" onclick="buyut(this)"data-aciklama="Gözlerine Bakınca Kayboluyorum|Büyüleniyorum Adeta|Ben Seni Çok Seviyorum...|❤️❤️❤️❤️❤️❤️"><span>O Gözlere Bakmak 😍</span></div>
+            <div class="foto"><img src="images/foto4.jpg" onclick="buyut(this)"data-aciklama="Budaaaa ARVADI ALDIM POZUUUU 🫡🫡🫡"><span>Neşe ☺️</span></div>
+            <div class="foto"><img src="images/foto7.jpg" onclick="buyut(this)"data-aciklama="Buram Buram Zarafet Kokuyor Fotoğraf|Allah Nazarlardan Korusun 🧿|AMİİİİİİN 🤲🤲"><span>💍♾️</span></div>
+        </div>
+    </div>
+
+    <button class="final-btn" onclick="finalAc()">Son Bir Mesajım Var 💌</button>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="kapat()">
+    <div class="lightbox-icerik" onclick="event.stopPropagation()">
+        <img id="lightbox-img">
+        <p id="lightbox-aciklama"></p>
+    </div>
+</div>
+
+<!-- Final -->
+<div id="final-modal" onclick="finalKapat()">
+    <div class="final-icerik" onclick="event.stopPropagation()">
+        <p id="final-metin"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
